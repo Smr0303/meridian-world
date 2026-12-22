@@ -1,0 +1,39 @@
+/* stunt jumps, the reward card for hidden packages, and the frenzy counter */
+
+/* the stunt readout: a strip at the top middle while a car is in the air, and the result when it lands */
+.stunt {
+  position: absolute; left: 50%; top: 92px; transform: translate(-50%, -8px); z-index: 4;
+  display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none;
+  opacity: 0; transition: opacity 0.25s, transform 0.25s;
+}
+.stunt.on { opacity: 1; transform: translate(-50%, 0); }
+.stunt small { font: 600 10.5px/1 var(--ui); letter-spacing: 0.32em; text-transform: uppercase; color: var(--sun); }
+.stunt h3 { margin: 0; font: italic 300 44px/1 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100; color: var(--paper); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55); }
+.stunt .nums { display: flex; gap: 22px; font: 600 12px/1 var(--ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper-dim); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+.stunt .nums b { display: block; margin-top: 5px; font: 600 22px/1 var(--ui); letter-spacing: 0.02em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.stunt .won { min-height: 18px; font: 600 15px/1.3 var(--ui); color: #ffd76a; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+.stunt .won.bad { color: #ff9a8a; }
+
+/* black bars while the slow-motion camera has the car */
+.stunt-bars { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.stunt-bars::before, .stunt-bars::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 0; z-index: 3; background: #000; pointer-events: none; transition: height 0.35s;
+}
+.stunt-bars::before { top: 0; }
+.stunt-bars::after { bottom: 0; }
+.stunt-bars.on::before, .stunt-bars.on::after { height: 7vh; }
+
+/* a reward for hidden packages: a card that rises in the lower middle of the screen */
+.trove-card {
+  position: absolute; left: 50%; bottom: 120px; transform: translate(-50%, 14px); z-index: 5;
+  width: min(440px, 88vw); box-sizing: border-box; padding: 18px 22px 16px; border-radius: 14px; text-align: center;
+  background: rgba(9, 12, 22, 0.9); box-shadow: 0 0 0 1px rgba(255, 215, 106, 0.35), 0 24px 70px rgba(0, 0, 0, 0.5);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+}
+.trove-card.on { opacity: 1; transform: translate(-50%, 0); }
+.trove-card small { font: 600 10.5px/1 var(--ui); letter-spacing: 0.3em; text-transform: uppercase; color: #ffd76a; }
+.trove-card h4 { margin: 8px 0 6px; font: italic 300 30px/1.05 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100; color: var(--paper); }
+.trove-card p { margin: 0; font: 400 14px/1.4 var(--ui); color: var(--paper-dim); }
+
+/* the help sheet: progress lines */
+.toys-help li b { color: var(--paper); font-weight: 600; }

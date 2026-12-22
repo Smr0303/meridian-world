@@ -1,0 +1,20 @@
+/* What combat puts on the screen besides the crosshair: the view down a scope, and the counter at Halyard Arms. */
+
+.scope { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 0, transparent 37vh, #04060a 37.6vh); }
+.scope.on { opacity: 1; }
+.scope i { position: absolute; background: rgba(6, 8, 12, 0.9); }
+.scope i:nth-child(1) { left: calc(50% - 37vh); width: 74vh; top: 50%; height: 1px; }
+.scope i:nth-child(2) { top: calc(50% - 37vh); height: 74vh; left: 50%; width: 1px; }
+#hud:has(.scope.on) .cross { opacity: 0; }
+
+.arms { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); min-width: 430px; padding: 26px 30px 22px; background: rgba(9, 12, 20, 0.88); border: 1px solid rgba(243, 238, 230, 0.16); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.arms.on { opacity: 1; }
+.arms h4 { margin: 0 0 18px; font: italic 300 30px/1 var(--display); color: var(--paper); }
+.arms ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+.arms li { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font: 400 14px/1.2 var(--ui); color: var(--paper); }
+.arms li b { font-weight: 600; font-feature-settings: 'tnum'; color: var(--sun); }
+.arms kbd { min-width: 22px; text-align: center; }
+.arms p { margin: 18px 0 0; font: 600 10px/1 var(--ui); letter-spacing: 0.26em; text-transform: uppercase; color: var(--paper-dim); }
+
+/* in a vehicle the speed gauge has the corner: the gun readout moves up out of its way */
+#hud:has(.hud-br.on) .arm { bottom: 168px; }

@@ -1,0 +1,33 @@
+/* the altimeter while you fall, and the clock on a water course: big numbers on the right */
+.aw-alt, .aw-race {
+  position: absolute; right: 4.2vw; top: 38vh; text-align: right; opacity: 0; transform: translateX(8px);
+  transition: opacity 0.3s, transform 0.3s; pointer-events: none;
+}
+.aw-alt.on, .aw-race.on { opacity: 1; transform: none; }
+.aw-alt small, .aw-race small { display: block; font: 600 10px/1 var(--ui); letter-spacing: 0.34em; text-transform: uppercase; color: var(--sea); }
+.aw-alt b, .aw-race b {
+  display: block; margin-top: 6px; font: italic 300 58px/1 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  font-feature-settings: 'tnum', 'lnum'; transition: color 0.3s;
+}
+.aw-alt em, .aw-race em { display: block; margin-top: 8px; font: 500 14px/1.2 var(--ui); font-style: normal; color: var(--paper-dim); }
+.aw-alt.low b, .aw-alt.low em { color: var(--sun); }
+.aw-alt.now b, .aw-alt.now em { color: #ff6a55; animation: aw-pulse 0.42s ease-in-out infinite alternate; }
+.aw-alt.open small { color: var(--paper-dim); }
+@keyframes aw-pulse { from { opacity: 1; } to { opacity: 0.45; } }
+
+/* photo mode: one line of keys along the bottom, over the picture but never in it */
+.aw-photo {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); z-index: 8; opacity: 0; pointer-events: none;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; max-width: min(1100px, 94vw);
+  padding: 10px 22px; border-radius: 18px; background: rgba(9, 12, 22, 0.72); backdrop-filter: blur(10px);
+  font: 500 13px/1.3 var(--ui); color: var(--paper-dim); transition: opacity 0.25s, transform 0.25s; text-shadow: none;
+}
+.aw-photo.on { opacity: 1; transform: translate(-50%, 0); }
+.aw-photo.tucked { opacity: 0; }
+.aw-photo b { font: italic 400 17px/1 var(--display); font-variation-settings: 'opsz' 28, 'SOFT' 100; color: var(--paper); margin-right: 4px; }
+.aw-photo span { white-space: nowrap; }
+.aw-photo kbd { margin-right: 5px; }
+.aw-photo .look { color: var(--sun); }
+.aw-photo .said { color: var(--sea); }
+.aw-flash { position: fixed; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.aw-flash.on { opacity: 0.75; transition: none; }

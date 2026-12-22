@@ -1,0 +1,48 @@
+/* What the phone, the radio and the weather put on screen. */
+
+.wx { color: var(--paper-dim); }
+
+.radio-chip { position: absolute; right: 30px; bottom: 138px; text-align: right; opacity: 0; transform: translateY(6px); transition: opacity 0.35s, transform 0.35s; }
+.radio-chip.on { opacity: 1; transform: none; }
+.radio-chip small { display: block; font: 600 10px/1 var(--ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--sun); }
+.radio-chip span { display: block; margin-top: 7px; font: italic 400 16px/1.1 var(--display); font-variation-settings: 'opsz' 24, 'SOFT' 100; }
+
+.phone {
+  position: absolute; right: 28px; bottom: 176px; width: 252px; height: 410px; box-sizing: border-box;
+  display: grid; grid-template-rows: auto 1fr auto; padding: 16px 16px 12px;
+  background: rgba(9, 12, 22, 0.88); border: 1px solid rgba(243, 238, 230, 0.2); border-radius: 26px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); text-shadow: none;
+  opacity: 0; transform: translateY(26px); pointer-events: none; transition: opacity 0.22s, transform 0.22s;
+}
+.phone.on { opacity: 1; transform: none; pointer-events: auto; }
+.phone.ringing { border-color: var(--sun); animation: phone-ring 0.9s ease-in-out infinite; }
+@keyframes phone-ring { 0%, 100% { transform: none; } 12% { transform: rotate(-1.4deg); } 24% { transform: rotate(1.4deg); } 36% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .phone, .phone.ringing { transition: none; animation: none; } }
+
+.phone-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 12px; border-bottom: 1px solid rgba(243, 238, 230, 0.14); }
+.phone-title { font: 400 19px/1 var(--display); font-variation-settings: 'opsz' 28, 'SOFT' 80; }
+.phone-time { font: 600 10px/1 var(--ui); letter-spacing: 0.2em; color: var(--paper-dim); font-feature-settings: 'tnum'; }
+
+.phone-screen { overflow: hidden; padding-top: 8px; }
+.phone-list { margin: 0; padding: 0; list-style: none; }
+.phone-list li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; padding: 8px 8px 7px; border-radius: 9px;
+  font: 500 13.5px/1.15 var(--ui); color: var(--paper); cursor: pointer;
+}
+.phone-list li small { grid-column: 1 / -1; font: 500 10.5px/1.2 var(--ui); letter-spacing: 0.04em; color: var(--paper-dim); }
+.phone-list li em { font: 600 10.5px/1 var(--ui); font-style: normal; letter-spacing: 0.08em; color: var(--paper-dim); font-feature-settings: 'tnum'; }
+.phone-list li.sel { background: rgba(255, 182, 119, 0.16); }
+.phone-list li.sel em { color: var(--sun); }
+.phone-list li.off { color: var(--paper-dim); }
+.phone-none { padding: 14px 8px; font: italic 400 14px/1.35 var(--display); color: var(--paper-dim); }
+
+.phone-card { padding: 10px 8px 0; }
+.phone-card h4 { margin: 0; font: 400 24px/1.05 var(--display); font-variation-settings: 'opsz' 48, 'SOFT' 80; }
+.phone-card .who { margin-top: 6px; font: 600 10px/1 var(--ui); letter-spacing: 0.26em; text-transform: uppercase; color: var(--sun); }
+.phone-card p { margin: 12px 0 0; font: italic 400 14.5px/1.35 var(--display); color: var(--paper); }
+.phone-card .bar { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; font: 600 9.5px/1 var(--ui); letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper-dim); }
+.phone-card .bar i { display: block; height: 2px; background: rgba(243, 238, 230, 0.22); }
+.phone-card .bar i b { display: block; height: 100%; background: var(--sea); }
+
+.phone-foot { padding-top: 9px; border-top: 1px solid rgba(243, 238, 230, 0.14); display: flex; gap: 10px; flex-wrap: wrap; font: 500 10px/1 var(--ui); letter-spacing: 0.06em; color: var(--paper-dim); align-items: center; }
+.phone-foot kbd { font-size: 9.5px; }

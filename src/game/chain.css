@@ -1,0 +1,5 @@
+/* the door gun's sight, while you sit at it */
+.gunsight { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(243, 238, 230, 0.85); border-radius: 50%; opacity: 0; transition: opacity 0.2s; pointer-events: none; box-shadow: 0 0 3px rgba(5, 8, 18, 0.8); }
+.gunsight::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #ff7a3d; }
+.gunsight.on { opacity: 1; }
+.gunsight.hot { border-color: #ff4d5e; }

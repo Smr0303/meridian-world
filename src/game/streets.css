@@ -1,0 +1,17 @@
+/* The small panel used by turf fights, side jobs and races, and the tag that names whose ground you are on. */
+.streets { position: absolute; left: 28px; top: 232px; max-width: 320px; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.streets.on { opacity: 1; }
+.streets .eyebrow { font: 600 10px/1 var(--ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--sun); display: flex; gap: 10px; align-items: center; }
+.streets .eyebrow::after { content: ''; flex: 0 0 34px; height: 1px; background: var(--sun); opacity: 0.7; }
+.streets p { margin: 10px 0 0; font: 400 19px/1.25 var(--display); font-variation-settings: 'opsz' 28, 'SOFT' 80; }
+.streets .sub { margin-top: 7px; font: 600 11px/1.4 var(--ui); letter-spacing: 0.14em; color: var(--paper-dim); font-feature-settings: 'tnum'; }
+.streets .big { margin-top: 12px; font: italic 300 46px/1 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100; font-feature-settings: 'tnum', 'lnum'; }
+.streets .big:empty { display: none; }
+
+.turf-tag { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; font: 600 10px/1 var(--ui); letter-spacing: 0.28em; text-transform: uppercase; color: var(--paper-dim); opacity: 0; transition: opacity 0.5s; white-space: nowrap; pointer-events: none; }
+.turf-tag.on { opacity: 1; }
+.turf-tag i { width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 10px currentColor; }
+.turf-tag b { color: var(--paper); font-weight: 600; }
+
+.race-count { position: absolute; left: 50%; top: 34vh; transform: translateX(-50%); font: italic 300 120px/1 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.race-count.on { opacity: 1; }

@@ -1,0 +1,12 @@
+/* The nitro gauge, and the arcade machine's screen. */
+.nitro { position: absolute; right: 30px; bottom: 168px; width: 150px; text-align: right; opacity: 0; transition: opacity 0.3s; }
+.nitro.on { opacity: 1; }
+.nitro small { display: block; margin-bottom: 8px; font: 600 10px/1 var(--ui); letter-spacing: 0.26em; text-transform: uppercase; color: var(--paper-dim); }
+.nitro small kbd { margin-left: 6px; }
+.nitro span { display: block; height: 3px; background: rgba(243, 238, 230, 0.24); }
+.nitro span i { display: block; height: 100%; width: 100%; margin-left: auto; background: #6fd0ff; transition: background 0.2s; }
+.nitro.firing span i { background: #ffffff; box-shadow: 0 0 12px #6fd0ff; }
+
+.arcade .card { width: auto; padding: 24px 28px 20px; }
+.arcade canvas { display: block; height: min(560px, 62vh); width: auto; aspect-ratio: 420 / 560; border-radius: 8px; box-shadow: 0 0 0 2px #2a1f3d, 0 0 0 4px rgba(160, 107, 255, 0.5), 0 0 40px rgba(160, 107, 255, 0.35); cursor: none; }
+.arcade .foot { max-width: 420px; }
